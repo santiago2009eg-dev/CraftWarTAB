@@ -1,0 +1,16 @@
+name: CraftWarTAB
+version: '1.2.1'
+main: com.craftwar.tab.CraftWarTab
+api-version: '1.21'
+softdepend: [LuckPerms]
+author: SquackS Studio
+description: TAB de CraftWarMC Network (conectados, ping, Discord y rangos de LuckPerms)
+commands:
+  cwtab:
+    description: Recarga la configuración del TAB o muestra el estado del orden
+    usage: /cwtab <reload|debug>
+    permission: craftwartab.admin
+permissions:
+  craftwartab.admin:
+    description: Permite usar /cwtab reload
+    default: op

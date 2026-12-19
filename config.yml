@@ -1,0 +1,55 @@
+# Cada cuántos ticks se actualiza el TAB (20 = 1 segundo). Mínimo 10.
+update-ticks: 20
+
+# Formato del nombre en la lista TAB. El prefijo se toma de LuckPerms automáticamente
+# (el del grupo principal del jugador) y se actualiza solo cuando cambia su rango.
+# Placeholders: %luckperms_prefix% (o {prefix}), {player}, {ping}, {online}
+# El prefijo se define en LuckPerms, p. ej.: /lp group owner meta setprefix 100 "&c★ [OWNER] "
+player-format:
+  enabled: true
+  format: "%luckperms_prefix%{player}"
+  reset-after-prefix: true   # true = el nombre no hereda el color del prefijo
+
+# Orden de los jugadores en la lista TAB según su grupo de LuckPerms (mayor número = más arriba).
+# Se hace con equipos del scoreboard (cwtNNNNN), que es lo que usa Minecraft para ordenar la lista.
+# Los nombres de grupo se comparan sin mayúsculas, acentos ni guiones: "co-owner" = coowner, "Dueño" = dueno.
+# Puedes cambiar los números o añadir grupos aquí y usar /cwtab reload, sin recompilar.
+player-sorting:
+  enabled: true
+  mode: "luckperms"
+  groups:
+    dueno: 110
+    coowner: 100
+    manager: 90
+    sradmin: 80
+    admin: 70
+    mod: 60
+    ownermedia: 50
+    helper: 40
+    famoso: 30
+    media: 20
+    default: 10
+  same-rank-sort: "alphabetical"
+  unknown-groups-priority: 0
+  # Cómo se detecta el rango de cada jugador (nunca se usa el weight de LuckPerms ni permisos como "*"):
+  # direct    = el grupo de mayor prioridad entre los grupos que el jugador tiene asignados directamente
+  #             (/lp user X parent set|add ...). Lo que hereden esos grupos NO cuenta. (recomendado)
+  # inherited = los directos más todos los grupos que heredan
+  # primary   = solo el grupo principal guardado en LuckPerms
+  group-detection: "direct"
+  # false = si otro plugin ya metió al jugador en un equipo, no se le toca
+  override-foreign-teams: false
+
+# Placeholders del header/footer: {online} = conectados, {ping} = ping del jugador, {player} = nombre
+# Formato MiniMessage: <gold>, <white>, <bold>, <underlined>, etc.
+header:
+  - "<gold><bold>CRAFTWARMC</bold> <white><bold>NETWORK</bold>"
+  - "<gray>[1.21 - Última]"
+  - ""
+  - "<gray>• Conectados: <gold>{online} <dark_gray>| <gray>• Ping: <gold>{ping}"
+  - ""
+
+footer:
+  - ""
+  - "<yellow><bold><underlined>DISCORD</underlined></bold>"
+  - "<white>https://discord.gg/Vpmxkzpzva"
